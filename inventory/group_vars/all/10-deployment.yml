@@ -1,0 +1,12 @@
+---
+# Non-secret deployment settings. Secrets go in secrets.yml (ansible-vault).
+
+# TO FILL IN (site.yml refuses the placeholders):
+base_domain: home.example.com     # the infra domain at Cloudflare
+acme_email: you@example.com       # Let's Encrypt account email
+
+lan_cidr: 10.0.0.0/24
+
+# Let's Encrypt's staging service until the final run: the hosts are reset
+# often, and production allows 5 duplicate certificates a week.
+acme_staging: true
