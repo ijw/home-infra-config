@@ -1,1 +1,4 @@
 .vault-pass
+terraform/vault.tfvars
+*.tfstate*
+.terraform/

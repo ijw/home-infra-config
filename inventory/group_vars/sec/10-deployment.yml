@@ -1,0 +1,18 @@
+---
+# sec-only settings (doodoo). Not secret, but the password hashes are
+# sensitive: keep this repo private.
+#
+# Your Authelia login(s). Set here in group sec, not all: the repo's
+# group_vars/sec/main.yml defines authelia_users, and sec beats all.
+# For each user, generate the hash with (from ~/infra, prompts for the password):
+#     HOME_INFRA_CONFIG=/home/ijw/home-infra-config make password-hash
+# and paste the Digest line as password_hash.
+authelia_users:
+  - username: ijw
+    displayname: "Ian"
+    password_hash: "$argon2id$v=19$m=65536,t=3,p=4$GHjHjmOqWaLOD4C3bYJGlg$Qn4zBhElZLs7xVuCp/duV6W8IIeEkCDftBrosi3KMYw"
+    email: ijw@cack.org.uk # where Authelia sends identity-check emails
+    # Must match group_policies in terraform/vault.tfvars (defaults below).
+    groups:
+      - vault-admins
+      - ssh-users
