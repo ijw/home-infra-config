@@ -16,3 +16,16 @@ authelia_users:
     groups:
       - vault-admins
       - ssh-users
+
+# Vault auto-unseal from Google Cloud KMS (docs/plan-gcp-auto-unseal.md).
+# The service-account key is vault_seal_gcp_credentials in secrets.yml.
+vault_seal_mode: gcpckms
+vault_seal_gcp_project: homelab-augment
+vault_seal_gcp_region: global
+vault_seal_gcp_key_ring: vault-keyring
+vault_seal_gcp_crypto_key: vault-byok-key
+
+backup_offsite_enabled: true
+backup_offsite_endpoint: "https://14da167cbc698d47481c17a7d10f0bfe.r2.cloudflarestorage.com"
+backup_offsite_bucket: "home-backup"
+vault_snapshot_age_recipient: "age1dmp9dx3hcqq60c3ck5namr0ew6690asalq7sx9xwnalnzumt6yjqqkqp0a"
