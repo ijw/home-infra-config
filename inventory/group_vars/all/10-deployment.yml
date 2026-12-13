@@ -6,6 +6,6 @@ acme_email: cacky@cack.org.uk # Let's Encrypt account email
 
 lan_cidr: 10.0.0.0/24
 
-# Let's Encrypt's staging service until the final run: the hosts are reset
-# often, and production allows 5 duplicate certificates a week.
-acme_staging: true
+# Production Let's Encrypt from the final fresh build (2026-12-13). Each host
+# orders its own per-host cert; production allows 5 per week per host.
+acme_staging: false
