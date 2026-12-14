@@ -12,10 +12,13 @@ authelia_users:
     displayname: "Ian"
     password_hash: "$argon2id$v=19$m=65536,t=3,p=4$GHjHjmOqWaLOD4C3bYJGlg$Qn4zBhElZLs7xVuCp/duV6W8IIeEkCDftBrosi3KMYw"
     email: ijw@cack.org.uk # where Authelia sends identity-check emails
-    # Must match group_policies in terraform/vault.tfvars (defaults below).
+    # Each group admits ijw to one Vault OIDC role (terraform/vault oidc.tf):
+    # ssh-users -> role=ssh, ssh-admins -> role=ssh-admin,
+    # vault-admins -> role=vault-admin.
     groups:
       - vault-admins
       - ssh-users
+      - ssh-admins
 
 # Vault auto-unseal from Google Cloud KMS (docs/plan-gcp-auto-unseal.md).
 # The service-account key is vault_seal_gcp_credentials in secrets.yml.
