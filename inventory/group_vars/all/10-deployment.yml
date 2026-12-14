@@ -13,3 +13,7 @@ acme_staging: false
 # SSH user CA (Vault ssh-client-signer), pinned in rollout R9: sshd trusts
 # certificates it signs. `make tf-output TF=terraform/vault NAME=ssh_ca_public_key`.
 ssh_user_ca_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBA1lreNtz61iABCXm0syjCC9drOc1MnOcexViM3b4P1"
+
+# SSH host CA (Vault ssh-host-signer), pinned in rollout R10: hosts get signed
+# host certificates. `make tf-output TF=terraform/vault NAME=ssh_host_ca_public_key`.
+ssh_host_ca_public_key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGPEglUET0Z19nZL+8L/B9uQ9LEyIi05b8Qq92x2j1f5"
