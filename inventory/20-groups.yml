@@ -6,3 +6,6 @@ all:
     obs:
       hosts:
         duke:
+    # Running hosts infra manages only partly: just the roles in their
+    # adopt_roles (docs/bootstrap.md). donny joins here once adopted.
+    adopted: {}
