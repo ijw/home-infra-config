@@ -1,10 +1,20 @@
 all:
+  children:
+    adopted:
+      hosts:
+        donny: null
   hosts:
+    donny:
+      ansible_host: 10.0.0.3
+      bind_ip: 10.0.0.3
+      deploy_lifecycle: adopted
     doodoo:
       ansible_host: 10.0.0.6
       ansible_user: ubuntu
       bind_ip: 10.0.0.6
+      deploy_lifecycle: active
     duke:
       ansible_host: 10.0.0.8
       ansible_user: ubuntu
       bind_ip: 10.0.0.8
+      deploy_lifecycle: active
