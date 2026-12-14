@@ -1,0 +1,10 @@
+---
+# donny: the deployer and ijw's workstation. mr-deploy lists it as adopted
+# (group `adopted`, deploy_lifecycle: adopted) and never acts on it. infra
+# applies only these roles (site.yml preflight; docs/bootstrap.md).
+adopt_roles: [otelcol]
+# No node exporter here yet, so the collector must not scrape one.
+hosthealth_enabled: false
+# mr-deploy declares no ansible_user for adopted hosts. ijw's sudo asks for a
+# password: deploys to donny are run by ijw with ANSIBLE_ARGS=-K.
+ansible_user: ijw
