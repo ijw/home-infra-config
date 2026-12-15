@@ -8,3 +8,7 @@ hosthealth_enabled: false
 # mr-deploy declares no ansible_user for adopted hosts. ijw's sudo asks for a
 # password: deploys to donny are run by ijw with ANSIBLE_ARGS=-K.
 ansible_user: ijw
+# Ubuntu 26.04's default sudo is sudo-rs, and Ansible times out waiting for
+# its password prompt ("Timeout waiting for privilege escalation prompt").
+# The classic sudo is installed alongside as sudo.ws, same sudoers and PAM.
+ansible_become_exe: sudo.ws
