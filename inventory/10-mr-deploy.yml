@@ -2,8 +2,18 @@ all:
   children:
     adopted:
       hosts:
+        daisy: null
+        dillon: null
         donny: null
   hosts:
+    daisy:
+      ansible_host: 10.0.0.4
+      bind_ip: 10.0.0.4
+      deploy_lifecycle: adopted
+    dillon:
+      ansible_host: 10.0.0.5
+      bind_ip: 10.0.0.5
+      deploy_lifecycle: adopted
     donny:
       ansible_host: 10.0.0.3
       bind_ip: 10.0.0.3
