@@ -1,0 +1,14 @@
+---
+# daisy: adopted (mr-deploy lists it with deploy_lifecycle: adopted and never
+# acts on it). infra applies only these roles (site.yml preflight;
+# docs/bootstrap.md): the full sshd role (keys only, ed25519 host key only,
+# certificate login), a signed host certificate, and the collector.
+adopt_roles: [otelcol, sshd, ssh_host_cert]
+# No node exporter here, so the collector must not scrape one.
+hosthealth_enabled: false
+# mr-deploy declares no ansible_user for adopted hosts. ijw's sudo asks for a
+# password: deploys are run by ijw with ANSIBLE_ARGS=-K. The default sudo on
+# Ubuntu 26.04 is sudo-rs, whose prompt Ansible misses; sudo.ws is the classic
+# sudo installed alongside.
+ansible_user: ijw
+ansible_become_exe: sudo.ws
